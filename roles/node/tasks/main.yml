@@ -14,13 +14,8 @@
     directories: "{{ node_directories }}"
     log_file_path: "{{ node_log_file_path }}"
 
-- name: Include build binary task
-  ansible.builtin.include_tasks: build_binary.yml
-  when: build_binary | default(true) | bool
-
-- name: Include extract binaries from docker image task
-  ansible.builtin.include_tasks: extract_binaries.yml
-  when: not (build_binary | default(true) | bool)
+- name: Include install binary task
+  ansible.builtin.include_tasks: install_binary.yml
 
 - name: Copy genesis file
   ansible.builtin.copy:
