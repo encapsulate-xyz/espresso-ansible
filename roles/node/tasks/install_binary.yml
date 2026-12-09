@@ -1,0 +1,21 @@
+---
+# staking-cli goes first: if its download fails, the run stops before the node binary changes,
+# so the next run still installs the node binary and notifies the restart
+- name: Install the staking-cli package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ espresso.staking_cli.binary_source_url }}"
+    package_component: staking-cli
+    package_version: "{{ espresso.validator.version }}"
+    package_files:
+      - { src: bin/staking-cli, dest: "{{ node_bin_dir }}/{{ node_binaries.staking_cli.dest_binary_name }}", mode: "0755" }
+
+- name: Install the validator package
+  ansible.builtin.include_tasks: tasks/install_package.yml
+  vars:
+    package_base_url: "{{ espresso.validator.binary_source_url }}"
+    package_component: validator
+    package_version: "{{ espresso.validator.version }}"
+    package_files:
+      - { src: bin/espresso-node, dest: "{{ node_bin_dir }}/{{ node_binaries.espresso_node.dest_binary_name }}", mode: "0755" }
+      - { src: bin/keygen, dest: "{{ node_bin_dir }}/{{ node_binaries.keygen.dest_binary_name }}", mode: "0755" }

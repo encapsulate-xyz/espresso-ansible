@@ -16,15 +16,17 @@ default_node_types:
 
 tmp_dir: /tmp
 
-rust:
-  root: /opt
-  path: /opt/cargo
-
 espresso:
   validator:
-    source_url: https://github.com/EspressoSystems/espresso-network
-    docker_source_url: ghcr.io/espressosystems/espresso-sequencer/sequencer
+    source_url: ghcr.io/espressosystems/espresso-network/espresso-node
+    # packages built from source_url by .github/workflows/publish-binary.yml
+    binary_source_url: https://encapsulate-node-binaries.nyc3.digitaloceanspaces.com/espresso
     ports:
       api_port: 8088
       p2p_port: 4455
       cliquent_port: 9977
+  # published with the validator's version
+  staking_cli:
+    source_url: ghcr.io/espressosystems/espresso-network/staking-cli
+    # packages built from source_url by .github/workflows/publish-binary.yml
+    binary_source_url: https://encapsulate-node-binaries.nyc3.digitaloceanspaces.com/espresso
