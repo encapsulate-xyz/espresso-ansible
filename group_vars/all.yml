@@ -18,7 +18,7 @@ tmp_dir: /tmp
 
 espresso:
   validator:
-    source_url: ghcr.io/espressosystems/espresso-sequencer/sequencer
+    source_url: ghcr.io/espressosystems/espresso-network/espresso-node
     # packages built from source_url by .github/workflows/publish-binary.yml
     binary_source_url: https://encapsulate-node-binaries.nyc3.digitaloceanspaces.com/espresso
     ports:
@@ -27,6 +27,6 @@ espresso:
       cliquent_port: 9977
   # published with the validator's version
   staking_cli:
-    source_url: ghcr.io/espressosystems/espresso-sequencer/staking-cli
+    source_url: ghcr.io/espressosystems/espresso-network/staking-cli
     # packages built from source_url by .github/workflows/publish-binary.yml
     binary_source_url: https://encapsulate-node-binaries.nyc3.digitaloceanspaces.com/espresso
