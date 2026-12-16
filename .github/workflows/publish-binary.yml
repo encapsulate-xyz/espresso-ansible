@@ -1,0 +1,43 @@
+name: Publish binary
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - group_vars/all.yml
+      - group_vars/mainnet.yml
+      - .github/workflows/publish-binary.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Changing a rule rebuilds the published versions from the same images and replaces them at the
+# same URL (the old ones are kept under <version>/replaced/). Runs only from main, via the
+# publish-binary environment that holds the SPACES_* secrets.
+jobs:
+  validator:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: espresso
+      component: validator # the inventory type
+      version_key: .espresso.validator.version
+      image_key: .espresso.validator.source_url
+      env_files: group_vars/mainnet.yml
+      # the image's /bin/espresso-node is a script that runs espresso-node-postgres
+      files: |
+        /bin/espresso-node-postgres -> bin/espresso-node
+        /bin/keygen -> bin/keygen
+    secrets: inherit
+
+  staking-cli:
+    uses: encapsulate-xyz/.github/.github/workflows/publish-binary.yml@main
+    with:
+      project: espresso
+      component: staking-cli
+      version_key: .espresso.validator.version
+      image_key: .espresso.staking_cli.source_url
+      env_files: group_vars/mainnet.yml
+      files: |
+        /bin/staking-cli -> bin/staking-cli
+    secrets: inherit
